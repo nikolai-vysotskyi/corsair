@@ -1,0 +1,61 @@
+---
+title: "AssetFeed API reference"
+sidebarTitle: "API"
+description: "API reference for the AssetFeed plugin in Corsair: every `assetfeed.api.*` operation with its input and output types, taken from the plugin's Zod schemas."
+---
+
+<Info>
+**New to Corsair?** See [API access](/concepts/api), [authentication](/concepts/auth), and [error handling](/concepts/error-handling).
+</Info>
+
+## Rerank
+
+### create
+
+`rerank.create`
+
+Score documents against a query and return the order
+
+**Risk:** `read`
+
+```ts
+await corsair.assetfeed.api.rerank.create({
+	model: 'assetfeed/assetfeed-rerank-v1',
+	query: 'capital of france',
+	documents: ['Paris is the capital of France.', 'Lyon is a city in France.'],
+});
+```
+
+**Input**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `model` | `string` | Yes | Rerank model id, for example assetfeed/assetfeed-rerank-v1 |
+| `query` | `string` | Yes | — |
+| `documents` | `string[]` | Yes | Documents to score, up to 100 per call |
+| `top_n` | `number` | No | Return only the top_n highest-scoring documents |
+
+
+
+**Output**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `results` | `object[]` | Yes | — |
+
+<AccordionGroup>
+<Accordion title="results full type">
+
+```text
+{
+  index: number,
+  score: number
+}[]
+```
+</Accordion>
+</AccordionGroup>
+
+
+
+---
+

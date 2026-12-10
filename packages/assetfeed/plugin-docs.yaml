@@ -1,0 +1,17 @@
+displayName: AssetFeed
+description: Rerank documents against a query with the AssetFeed rerank model.
+domain: assetfeed.com
+category: ai
+recommendedAuth: api_key
+overviewNote: |
+  Create a key at https://assetfeed.com/api-keys?utm_source=corsairdev-corsair&utm_medium=pr and pass it as `key`. It is sent as `Authorization: Bearer`.
+
+  `rerank.create` posts to `https://api.assetfeed.com/api/v1/models/rerank` and returns each document's index and score. A call takes up to 100 documents. The model id is `assetfeed/assetfeed-rerank-v1`. Model details: https://assetfeed.com/models/reranker?utm_source=corsairdev-corsair&utm_medium=pr
+examples:
+  read:
+    path: rerank.create
+    title: Rerank two documents
+    args: {"model": "assetfeed/assetfeed-rerank-v1", "query": "capital of france", "documents": ["Paris is the capital of France.", "Lyon is a city in France."]}
+apiExamples:
+  rerank.create:
+    args: {"model": "assetfeed/assetfeed-rerank-v1", "query": "capital of france", "documents": ["Paris is the capital of France.", "Lyon is a city in France."]}

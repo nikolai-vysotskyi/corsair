@@ -720,6 +720,14 @@
                 ]
               },
               {
+                "group": "AssetFeed",
+                "pages": [
+                  "plugins/assetfeed/overview",
+                  "plugins/assetfeed/api",
+                  "plugins/assetfeed/database"
+                ]
+              },
+              {
                 "group": "Astica AI",
                 "pages": [
                   "plugins/asticaai/overview",
